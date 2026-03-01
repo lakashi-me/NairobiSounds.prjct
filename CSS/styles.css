@@ -1,0 +1,373 @@
+/* ===========================
+   NAIROBI SOUNDS FESTIVAL CSS
+   =========================== */
+
+:root {
+  --accent: #F5A623;
+  --dark: #0D0D0D;
+  --mid: #141414;
+  --card-bg: #1A1A1A;
+  --text: #E8E8E0;
+  --muted: #888;
+  --white: #fff;
+  --battle-red: #C0392B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+/* TYPOGRAPHY */
+.accent { color: var(--accent); }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.section-sub {
+  font-family: 'Space Mono', monospace;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(13, 13, 13, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #222;
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--white) !important;
+  letter-spacing: 3px;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0.5rem;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link:focus { color: var(--accent) !important; }
+
+/* HERO - consolidated & improved */
+.hero {
+  min-height: 100vh;
+  background: 
+    linear-gradient(135deg, rgba(13,13,13,0.85) 0%, rgba(20,10,0,0.75) 100%),
+    url("../assets/images/hero.jpg") center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(245,166,35,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 120px 1rem 4rem;
+  text-align: center;
+}
+
+.hero-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 15vw, 12rem);
+  line-height: 0.9;
+  color: var(--white);
+  letter-spacing: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+}
+
+.hero-btn {
+  background: var(--accent);
+  border: none;
+  color: var(--dark);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 1rem 2.8rem;
+  font-weight: 700;
+  border-radius: 0;
+  transition: all 0.25s ease;
+}
+
+.hero-btn:hover,
+.hero-btn:focus {
+  background: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(245,166,35,0.3);
+}
+
+/* SECTIONS */
+.section-dark { background: var(--dark); padding: 6rem 0; }
+.section-mid  { background: var(--mid);  padding: 6rem 0; }
+
+/* ARTIST CARDS */
+.artist-card {
+  background: var(--card-bg);
+  border: 1px solid #222;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.artist-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.artist-img-wrap {
+  height: 260px;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+}
+
+.artist-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.artist-card:hover .artist-photo { transform: scale(1.05); }
+
+.artist-info {
+  padding: 1.5rem;
+}
+
+.artist-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.genre-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+/* SCHEDULE (CSS Grid - fixed & improved) */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 2fr 1.5fr;
+  gap: 0;
+  border: 1px solid #222;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--mid);
+}
+
+.schedule-header {
+  background: var(--accent);
+  color: var(--dark);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.schedule-time,
+.schedule-session,
+.schedule-artist {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid #222;
+  font-size: 0.95rem;
+}
+
+.schedule-time {
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+  font-weight: 600;
+  border-right: 1px solid #222;
+  text-align: right;
+}
+
+.schedule-session {
+  border-right: 1px solid #222;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.schedule-artist {
+  color: var(--muted);
+}
+
+/* Mobile stack */
+@media (max-width: 640px) {
+  .schedule-grid {
+    grid-template-columns: minmax(100px, auto) 1fr;
+  }
+  .schedule-header:nth-child(3),
+  .schedule-artist {
+    display: none;
+  }
+  .schedule-time,
+  .schedule-session {
+    border-right: none;
+  }
+  .schedule-time {
+    text-align: left;
+    font-weight: bold;
+  }
+  .schedule-session::before {
+    content: attr(data-time) "  •  ";
+    color: var(--accent);
+    font-weight: bold;
+  }
+}
+
+/* PRICING CARDS */
+.price-card {
+  background: var(--card-bg);
+  border: 1px solid #222;
+  padding: 2.5rem 1.8rem;
+  height: 100%;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 40px rgba(245,166,35,0.12);
+}
+
+.featured-price {
+  border-color: var(--accent);
+  background: linear-gradient(to bottom, #1a1400, var(--card-bg));
+  position: relative;
+}
+
+.best-value {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--dark);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  padding: 0.4rem 1.2rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-radius: 0 0 4px 4px;
+}
+
+.price {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin: 1rem 0;
+}
+
+/* CONTACT FORM */
+.contact-form-wrap {
+  background: var(--card-bg);
+  border: 1px solid #222;
+  padding: 2.5rem;
+}
+
+.form-control {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 0;
+  color: var(--white);
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+}
+
+/* BUTTONS (consistent) */
+.btn-primary {
+  background: var(--accent);
+  border: none;
+  border-radius: 0;
+  color: var(--dark);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  font-weight: 700;
+  transition: all 0.25s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-title { font-size: clamp(3.8rem, 18vw, 7.5rem); letter-spacing: 4px; }
+  .hero-content { padding-top: 100px; }
+}
+
+@media (max-width: 360px) {
+  .hero-title { font-size: 3.2rem; letter-spacing: 2px; }
+}
